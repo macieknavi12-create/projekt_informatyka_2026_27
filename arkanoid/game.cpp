@@ -1,6 +1,6 @@
 #include <iostream>
-#include "Game.h"
-#include "GameState.h"
+#include <algorithm>
+#include "game.h"
 
 const std::array<sf::Color, 4> Stone::m_colorLUT = {
     sf::Color::Transparent, // L = 0
@@ -9,21 +9,14 @@ const std::array<sf::Color, 4> Stone::m_colorLUT = {
     sf::Color::Blue         // L = 3
 };
 
-    //tworzymy okno gry
     const float WIDTH = 640.f; 
     const float HEIGHT = 480.f; 
     
 Game::Game() :
-    m_window(sf::VideoMode({640, 480}), "Arkanoid test"),
     m_paletka(320.f, 440.f, 100.f, 20.f, 8.f),   // x, y, szer, wys, predkosc 
-    m_pilka(320.f, 300.f, 4.f, 3.f, 8.f)
+    m_pilka(320.f, 300.f, 4.f, 3.f, 8.f),
+    m_gameOver(false)
 {
-    
-    
-    m_window.setFramerateLimit(60); 
-       
-    
-
         const int ILOSC_KOLUMN = 6;
         const int ILOSC_WIERSZY = 7;
         const float ROZMIAR_BLOKU_Y = 25.f;
@@ -43,31 +36,6 @@ Game::Game() :
         }
     }
 }
-void Game::run()
-{
-    while (m_window.isOpen())
-    {
-        processEvents();
-        sf::Time dt = m_deltaClock.restart();
-        update(dt);
-        render();
-    
-    }
-}
-void Game::processEvents(){
-while (const std::optional event = m_window.pollEvent())
-        {
-            if (event->is<sf::Event::Closed>())
-                m_window.close();
-            }
-         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::F5))
-    {
-        GameState state;
-        state.capture(m_paletka, m_pilka, m_bloki);
-        if (state.saveToFile("zapis.txt"))
-            std::cout << "Gra zapisana!\n";
-    }
-    }
 void Game::update(sf::Time dt){
      //sterowanie klawiatura
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left))
@@ -95,20 +63,20 @@ void Game::update(sf::Time dt){
             }
         }
 
+        m_bloki.erase(std::remove_if(m_bloki.begin(), m_bloki.end(),
+            [](const Stone& s) { return s.isDestroyed(); }), m_bloki.end());
+
         //sprawdzenie przegranej
         if (m_pilka.getY() - m_pilka.getRadius() > HEIGHT)
         {
             std::cout << "MISS! KONIEC GRY\n";
-            m_window.close();
+            m_gameOver = true;
         }
     }
-void Game::render(){
+void Game::render(sf::RenderTarget& target){
      //rysowanie
-        m_window.clear(sf::Color(20, 20, 30));
-        m_paletka.draw(m_window);
-        m_pilka.draw(m_window);
+        m_paletka.draw(target);
+        m_pilka.draw(target);
         for (auto& blok : m_bloki)
-            blok.draw(m_window);
-        m_window.display();
+            blok.draw(target);
 }
-

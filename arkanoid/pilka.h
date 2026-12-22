@@ -21,6 +21,7 @@ public:
     void collideWalls(float width, float height);
     bool collidePaddle(const Paletka & p);
     void draw(sf::RenderTarget& target);
+    void reset(sf::Vector2f pos, sf::Vector2f vel);
 
 
     float getX() const { return x; }
@@ -86,5 +87,10 @@ inline bool Pilka::collidePaddle(const Paletka & p) { //sprawdza czy pilka dotkn
 inline void Pilka::draw(sf::RenderTarget& target){
     target.draw(shape);
 }
-
-    
+inline void Pilka::reset(sf::Vector2f pos, sf::Vector2f vel){
+    x=pos.x;
+    y=pos.y;
+    vx=vel.x;
+    vy=vel.y;
+    shape.setPosition({x,y});
+}

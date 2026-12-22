@@ -5,26 +5,31 @@ Autor: Maciej Nowak
 Laboratorium informatyki 2026/27
 
 
-# gra Arkanoid
+# Gra Arkanoid
 
 Opis programu:
 Gra typu Arkanoid napisana obiektowo w C++ z wykorzystaniem biblioteki SFML.
-Wszystkie pliki (game.cpp, game.h, GameState.h, main.cpp, paletka.h, pilka.h, stone.h i run.bat) znajdują się w folderze arkanoid.
+Wszystkie pliki (main.cpp, game.cpp, game.h, GameState.h, Menu.h, paletka.h, pilka.h, stone.h, run.bat i arial.ttf) znajdują się w folderze arkanoid.
 
 # Klasy
-- `Paletka` – platforma sterowana przez gracza za pomocą strzałek lewo-prawo albo A-D. Zatrzymuje się po zderzeniu z ekranem.
-- `Pilka` – porusza się sama, odbija od ścian, sufitu i paletki.
-- `Stone` – zniszczalny przez piłkę blok, kolor zależy od punktów życia
-- `Game` – okno, pętla gry, generowanie planszy 7×6, kolizje i rysowanie (`processEvents`, `update`, `render`).
-- `GameState` + `BlockData` – zapis stanu gry (paletka, piłka, prędkość, bloki) i zapis do pliku.
+- `Paletka` – platforma sterowana przez gracza za pomocą strzałek lewo-prawo albo A-D. Zatrzymuje się na krawędzi ekranu.
+- `Pilka` – porusza się sama, odbija od ścian, sufitu, paletki i bloków.
+- `Stone` – zniszczalny przez piłkę blok, kolor zależy od punktów życia.
+- `Game` – logika gry: generowanie planszy 7×6, ruch, kolizje i rysowanie (`update`, `render`).
+- `GameState` + `BlockData` – stan gry (paletka, piłka, prędkość, bloki), zapis do pliku i odczyt z pliku.
+- `Menu` – menu główne gry.
+
+# Menu
+W menu znajduje się opcja rozpoczęcia nowej gry [Nowa gra], powrócenie do stanu gry z poprzedniego zapisu [Wczytaj gre] oraz wyjście z gry [Wyjscie].
 
 # Sterowanie
-
-A / strzłka w lewo  --> ruch paletki w lewo
-D / strzałka w prawo --> ruck paletki w prawo
-F5 --> zapis stanu gry
+- strzałka w górę / w dół --> wybór opcji w menu
+- Enter --> zatwierdzenie opcji
+- A / strzałka w lewo --> ruch paletki w lewo
+- D / strzałka w prawo --> ruch paletki w prawo
+- F5 --> zapis stanu gry
+- ESC --> powrót do menu
 
 # Kompilacja
 Uruchom `run.bat` (MinGW + SFML 3.1.0, ścieżki ustawione w pliku), potem `sfml-app.exe`.
-Obok pliku `.exe` muszą być biblioteki DLL SFML.
-
+Obok pliku `.exe` muszą być biblioteki DLL SFML oraz plik `arial.ttf`.

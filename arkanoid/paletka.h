@@ -19,6 +19,7 @@ class Paletka
     void moveRight();
     void clampToBounds(float width);
     void draw(sf::RenderTarget& target); 
+    void setPosition(sf::Vector2f pos);
 
     float getX() const {return x;};
     float getY() const {return y;};
@@ -56,4 +57,9 @@ inline void Paletka::clampToBounds(float width){
 }
 inline void Paletka::draw(sf::RenderTarget& target){
     target.draw(shape);
+}
+inline void Paletka::setPosition(sf::Vector2f pos){
+    x=pos.x;
+    y=pos.y;
+    shape.setPosition({x,y});
 }
