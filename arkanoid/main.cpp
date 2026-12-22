@@ -56,6 +56,11 @@ int main()
                     }
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 2)
                     {
+                        std::cout << "Najlepsze wyniki..." << std::endl;
+                        currentState = AppState::Scores;
+                    }
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 3)
+                    {
                         currentState = AppState::Exiting;
                     }
                 }
@@ -71,6 +76,13 @@ int main()
                         state.capture(game.getPaletka(), game.getPilka(), game.getBloki());
                         state.saveToFile("zapis.txt");
                         std::cout << "Gra zapisana!\n";
+                    }
+                }
+                else if (currentState == AppState::Scores)
+                {
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Escape)
+                    {
+                        currentState = AppState::Menu;
                     }
                 }
             }

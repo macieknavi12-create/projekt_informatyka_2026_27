@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#define MAX_LICZBA_POZIOMOW 3
+#define MAX_LICZBA_POZIOMOW 4
 
 
 class Menu
@@ -54,8 +54,13 @@ inline Menu::Menu(float width, float height) : tytul(font)
 	menu.push_back(t);
     t.setFont(font);
 	t.setFillColor(sf::Color::White);
-	t.setString("Wyjscie");
+	t.setString("Ostatnie wyniki");
 	t.setPosition(sf::Vector2f(width / 3, height / (MAX_LICZBA_POZIOMOW + 2) * 4));
+	menu.push_back(t);
+	t.setFont(font);
+	t.setFillColor(sf::Color::White);
+	t.setString("Wyjscie");
+	t.setPosition(sf::Vector2f(width / 3, height / (MAX_LICZBA_POZIOMOW + 2) * 5));
     menu.push_back(t);
 }
 

@@ -20,7 +20,7 @@ Wszystkie pliki (main.cpp, game.cpp, game.h, GameState.h, Menu.h, paletka.h, pil
 - `Menu` – menu główne gry.
 
 # Menu
-W menu znajduje się opcja rozpoczęcia nowej gry [Nowa gra], powrócenie do stanu gry z poprzedniego zapisu [Wczytaj gre] oraz wyjście z gry [Wyjscie].
+W menu znajduje się opcja rozpoczęcia nowej gry [Nowa gra], powrócenie do stanu gry z poprzedniego zapisu [Wczytaj gre], ekran wyników [Ostatnie wyniki] (na razie pusty, powrót klawiszem ESC) oraz wyjście z gry [Wyjscie].
 
 # Sterowanie
 - strzałka w górę / w dół --> wybór opcji w menu
